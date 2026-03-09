@@ -1,0 +1,33 @@
+﻿<Window x:Class="WpfAppDinRacs.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppDinRacs"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="120"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <Label Content="{Binding ElementName=sliOszlop, Path=Value}"/>
+            <Slider x:Name="sliOszlop" Minimum="5" Maximum="200"
+                IsSnapToTickEnabled="True"
+                    ValueChanged="sliOszlop_ValueChanged"
+
+                    />
+            <Label Content="{Binding ElementName=sliSor, Path=Value}"/>
+            <Slider x:Name="sliSor" Minimum="5" Maximum="150"
+                     IsSnapToTickEnabled="True"
+                    ValueChanged="sliOszlop_ValueChanged"
+                    />
+        </StackPanel>
+        <Grid x:Name="racs" ShowGridLines="True"
+              Grid.Row="1"
+              Background="LightGreen">
+        </Grid>
+    </Grid>
+</Window>
